@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wikipedia Quiz</title>
+  <style>
+ 
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  color: #333;
+}
+
+
+.quiz-container {
+  background: white;
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.2);
+  text-align: left;
+  transition: transform 0.2s ease;
+}
+
+.quiz-container:hover {
+  transform: scale(1.02);
+}
+
+
+.question {
+  margin: 20px 0;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+
+input[type="radio"] {
+  margin-right: 8px;
+  accent-color: #66a6ff;
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+label {
+  cursor: pointer;
+  display: inline-block;
+  margin: 5px 10px 5px 0;
+}
+
+
+.feedback {
+  display: block;
+  margin-top: 8px;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.correct {
+  color: green;
+  font-size: 1rem;
+}
+
+.wrong {
+  color: red;
+  font-size: 1rem;
+}
+
+
+button {
+  background-color: #66a6ff;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  font-size: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background-color: #89f7fe;
+  transform: scale(1.05);
+}
+
+
+.result {
+  margin-top: 20px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-align: center;
+  background-color: #f0f8ff;
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+
+@media screen and (max-width: 500px) {
+  .quiz-container {
+    padding: 20px;
+  }
+
+  .question {
+    font-size: 1rem;
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <h1> Wikipedia Quiz</h1>
+  <div class="quiz-container" id="quizContainer">Loading quiz...</div>
+  <button onclick="checkAnswers()">Submit</button>
+  <div class="result" id="finalResult"></div>
+  <div id="timer" style="font-weight:bold; font-size:1.2rem; margin-bottom:15px;">Time Left: 01:00</div>
+
+  <script>
+    let quizData = [];
+    async function loadQuiz() {
+      const response = await fetch("quiz.json");
+      const data = await response.json();
+      quizData = data.questions;
+      displayQuiz();
+    }
+
+    function displayQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+      quizData.forEach((q, index) => {
+        let html = `<div class="question">${index + 1}. ${q.question}<br>`;
+        q.options.forEach((opt, i) => {
+          html += `<input type="radio" name="q${index}" value="${i}"> ${opt}`;
+        });
+        html += `<span class="feedback" id="feedback${index}"></span></div>`;
+        container.innerHTML += html;
+      });
+    }
+
+    function checkAnswers() {
+      let score = 0;
+      quizData.forEach((q, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const feedback = document.getElementById(`feedback${index}`);
+        if (selected) {
+          if (parseInt(selected.value) === q.correctIndex) {
+            feedback.textContent = "✓ Correct";
+            feedback.className = "feedback correct";
+            score++;
+          } else {
+            feedback.textContent = `❌ Wrong (Correct: ${q.options[q.correctIndex]})`;
+            feedback.className = "feedback wrong";
+          }
+        } else {
+          feedback.textContent = "⚠ Not Answered";
+          feedback.className = "feedback wrong";
+        }
+      });
+      document.getElementById("finalResult").textContent =
+        `✅ You got ${score} correct out of ${quizData.length}`;
+    }
+// ===== Timer Function =====
+let timeLeft = 60; // 60 seconds = 1 minute
+const timerElement = document.getElementById("timer");
+
+const countdown = setInterval(() => {
+  let minutes = Math.floor(timeLeft / 60);
+  let seconds = timeLeft % 60;
+  seconds = seconds < 10 ? "0" + seconds : seconds;
+  timerElement.textContent = `Time Left: ${minutes}:${seconds}`;
+  timeLeft--;
+
+  if (timeLeft < 0) {
+    clearInterval(countdown);
+    timerElement.textContent = "Time's up! ⏰";
+    checkAnswers(); // Automatically submit the quiz when time ends
+  }
+}, 1000);
+
+    loadQuiz();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

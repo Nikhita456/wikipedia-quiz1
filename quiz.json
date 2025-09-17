@@ -1,0 +1,33 @@
+
+{
+    "quizTitle": "Wikipedia Quiz",
+    "questions": [
+      {
+        "question": "When was Wikipedia launched?",
+        "options": ["1999", "2001", "2005", "2010"],
+        "correctIndex": 1
+      },
+      {
+        "question": "Who co-founded Wikipedia?",
+        "options": ["Larry Page & Sergey Brin", "Jimmy Wales & Larry Sanger", "Mark Zuckerberg & Dustin Moskovitz", "Bill Gates & Paul Allen"],
+        "correctIndex": 1
+      },
+      {
+        "question": "What is Wikipedia?",
+        "options": ["A social media site", "An online encyclopedia", "A video streaming site", "An e-commerce platform"],
+        "correctIndex": 1
+      },
+      {
+        "question": "Which language was the first version of Wikipedia in?",
+        "options": ["Spanish", "German", "English", "French"],
+        "correctIndex": 2
+      },
+      {
+        "question": "Which organization owns Wikipedia?",
+        "options": ["Google", "Microsoft", "Wikimedia Foundation", "Meta"],
+        "correctIndex": 2
+      }
+    ]
+  }
+  
+  
