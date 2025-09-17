@@ -173,8 +173,8 @@ button:hover {
       document.getElementById("finalResult").textContent =
         `✅ You got ${score} correct out of ${quizData.length}`;
     }
-// ===== Timer Function =====
-let timeLeft = 60; // 60 seconds = 1 minute
+
+let timeLeft = 60; 
 const timerElement = document.getElementById("timer");
 
 const countdown = setInterval(() => {
@@ -187,7 +187,7 @@ const countdown = setInterval(() => {
   if (timeLeft < 0) {
     clearInterval(countdown);
     timerElement.textContent = "Time's up! ⏰";
-    checkAnswers(); // Automatically submit the quiz when time ends
+    checkAnswers(); 
   }
 }, 1000);
 
